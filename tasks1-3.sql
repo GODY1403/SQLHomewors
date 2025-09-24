@@ -56,13 +56,12 @@ WHERE ar.id NOT IN (
     WHERE al.release_year = 2020
 );
 
--- 5. Названия сборников, в которых присутствует конкретный исполнитель (выберите его сами)
--- Выберем исполнителя Madonna
-SELECT c.title
-FROM compilations c
-JOIN track_compilations tc ON c.id = tc.compilation_id
-JOIN tracks t ON tc.track_id = t.id
-JOIN albums a ON t.album_id = a.id
-JOIN artist_albums aa ON a.id = aa.album_id
-JOIN artists ar ON aa.artist_id = ar.id
-WHERE ar.name = 'Madonna';
+-- 5. Название треков, которые содержат слово «мой» или «my»
+SELECT title
+FROM tracks
+WHERE 
+    title ILIKE 'my %' OR
+    title ILIKE '% my' OR 
+    title ILIKE '% my %' OR
+    title ILIKE 'my'
+ORDER BY title;
