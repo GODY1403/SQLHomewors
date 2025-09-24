@@ -56,7 +56,7 @@ WHERE ar.id NOT IN (
     WHERE al.release_year = 2020
 );
 
--- 5. Название треков, которые содержат слово «мой» или «my»
+-- 5. Название треков, которые содержат слово «my»
 SELECT title
 FROM tracks
 WHERE 
